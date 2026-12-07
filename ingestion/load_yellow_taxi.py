@@ -21,7 +21,12 @@ from ingestion.validation import (
 # CONFIGURATION
 # --------------------------------------------------
 
-load_dotenv()
+# Load local development credentials only when the file is readable.
+# Airflow receives credentials through Docker Compose environment variables.
+env_file = Path(__file__).resolve().parents[1] / ".env"
+
+if os.access(env_file, os.R_OK):
+    load_dotenv(env_file, override=False)
 
 DATA_DIR = Path("data/raw")
 BATCH_SIZE = 100_000
