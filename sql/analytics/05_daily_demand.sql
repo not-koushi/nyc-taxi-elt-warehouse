@@ -36,6 +36,10 @@ JOIN mart.dim_date AS pickup_date
 
 WHERE fact.is_valid_trip_record = TRUE
 
+  AND fact.pickup_datetime >= TIMESTAMP '2025-01-01'
+
+  AND fact.pickup_datetime < TIMESTAMP '2025-06-01'
+
 GROUP BY
 
     pickup_date.full_date,
